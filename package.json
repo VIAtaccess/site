@@ -1,18 +1,26 @@
 {
   "name": "t-access-site",
   "private": true,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "type": "module",
-  "description": "Sites estáticos da t-access para a Locaweb: taccess.com.br e ranking.taccess.com.br.",
+  "description": "Site institucional da t-access para a Locaweb (public_html).",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "dev": "node scripts/build.mjs && node server.mjs",
-    "start": "node server.mjs"
+    "dev": "vite",
+    "build": "vite build && node scripts/package-locaweb.mjs",
+    "preview": "vite preview",
+    "start": "vite preview"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
     "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.6.0",
+    "playwright": "^1.65.1",
+    "vite": "^6.4.6"
   }
 }

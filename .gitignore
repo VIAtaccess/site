@@ -1,11 +1,7 @@
 node_modules/
 dist/
-coverage/
 .DS_Store
+.env
 *.log
-.env*
-contato.config.php
-!.env.example
-.railway/
-uploads/
-agent-tools/
+taccess-public-html.zip
+taccess-*.zip
