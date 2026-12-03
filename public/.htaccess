@@ -1,0 +1,29 @@
+# Cache Locaweb (Apache). Se o ambiente for nginx, use locaweb-nginx-cache.conf.
+
+<IfModule mod_headers.c>
+  # index.html e PHP nunca com cache longo
+  <FilesMatch "^(index\.html|contato\.php|contato\.config\.php)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+
+  # Assets com hash no nome: cache longo e imutável
+  <FilesMatch "\.(?:js|css|woff2|webp|avif|png|jpg|jpeg|svg|pdf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType application/pdf "access plus 1 year"
+</IfModule>
+
+DirectoryIndex index.html

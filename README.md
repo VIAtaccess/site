@@ -1,27 +1,33 @@
 # t-access
 
-Site institucional e ranking de acessibilidade, em HTML estático, para publicar na Locaweb.
+Site institucional da t-access (acessibilidade digital), build estático para a Locaweb (`public_html`).
 
-- `dist/` — raiz de `taccess.com.br`
-- `dist/ranking/` — raiz do subdomínio `ranking.taccess.com.br`
-
-## Publicar na Locaweb
-
-1. `npm install` e `npm run build`
-2. No painel da Locaweb, envie o conteúdo de `dist/` (sem a pasta `ranking`) para o diretório do domínio principal.
-3. Crie o subdomínio `ranking.taccess.com.br` e aponte para uma pasta própria.
-4. Envie o conteúdo de `dist/ranking/` para essa pasta.
-5. Copie `contato.config.example.php` para `contato.config.php` nas duas pastas e troque pelo e-mail que deve receber os pedidos. Esse arquivo não entra no git.
-
-O formulário usa `contato.php` e a função `mail` da hospedagem.
-
-## Local
-
-Node.js 20+.
+## Desenvolvimento
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abre em `http://127.0.0.1:43147`. O ranking fica em `http://127.0.0.1:43147/ranking/`.
+## Build e pacote Locaweb
+
+```bash
+npm run build
+```
+
+Gera:
+
+- `dist/` — conteúdo para `public_html`
+- `taccess-public-html.zip` — zip pronto para upload
+
+O zip **não** inclui `contato.php` nem `contato.config.php` (permanecem só no servidor).
+
+O formulário envia `POST` para `./contato.php` com `FormData` (`name`, `email`, `company`, `message`).
+
+## Cache
+
+JS/CSS saem com hash em `assets/`. Veja `LOCAWEB.md`, `.htaccess` e `locaweb-nginx-cache.conf`.
+
+## Ranking
+
+O subdomínio `ranking.taccess.com.br` continua em `ranking/` (pacote separado, se necessário).

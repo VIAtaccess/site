@@ -1,254 +1,660 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>t-access — Acessibilidade com prova técnica</title>
-  <meta name="description" content="A t-access torna seu site e app acessíveis e entrega um laudo técnico assinado. Validador VIA, testes com pessoas com deficiência, WCAG 2.2 e ABNT NBR 17225.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <style>
-    :root{--ch:#353F44;--dk:#232A2E;--red:#C8323A;--redb:#E8444B;--bg:#F5F6F7;--tx:#1E2427;--mu:#4A555B;--bd:#D5DADD}
-    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:#fff;line-height:1.6;font-size:1.0625rem}
-    a{color:#9E1F27}:focus-visible{outline:3px solid #1A73E8;outline-offset:3px;border-radius:4px}
-    .skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--ch);padding:.6rem 1rem;z-index:9}.skip:focus{left:1rem;top:1rem}
-    .w{max-width:1160px;margin:0 auto;padding:0 1.25rem}
-    header{background:var(--ch);color:#fff;position:sticky;top:0;z-index:5}header .w{display:flex;align-items:center;gap:1rem;min-height:72px;flex-wrap:wrap}
-    .brand{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-weight:800;font-size:1.25rem}
-    .brand img{height:46px;width:46px;border-radius:8px}
-    .brand .t{color:var(--redb)}
-    nav ul{display:flex;gap:1.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}nav{margin-left:auto}
-    .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--red);color:#fff;font-weight:700;padding:.85rem 1.4rem;border-radius:10px;text-decoration:none;border:0;font-size:1rem;cursor:pointer}.btn:hover{background:#A9272E}
-    .hero{background:linear-gradient(160deg,var(--ch),var(--dk));color:#fff;padding:4.5rem 0}.hero .w{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center}
-    .tag{display:inline-block;border:1px solid #fff;border-radius:99px;padding:.25rem .8rem;font-size:.85rem;font-weight:600}
-    h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.12;margin:.8rem 0}h1 em{font-style:normal;color:#FFB3B6}
-    .sub{font-size:1.25rem;color:#E9EDEF;margin:0 0 1.2rem}
-    ul.ck{list-style:none;padding:0;margin:0 0 1.6rem}ul.ck li{display:flex;gap:.6rem;margin:.45rem 0}ul.ck svg{flex:none;margin-top:4px}
-    .hero ul.ck svg{color:#FFB3B6}
-    .ghost{color:#fff;margin-left:1rem;font-weight:700}
-    .card{background:#fff;color:var(--tx);border-radius:16px;padding:1.6rem;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-    .lab{background:#FDECEC;color:#9E1F27;font-weight:700;font-size:.8rem;padding:.2rem .6rem;border-radius:6px}
-    .card dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem;margin:1rem 0 0}.card dt{color:var(--mu);font-size:.95rem}.card dd{margin:0;font-weight:650}
-    section{padding:4.5rem 0}.alt{background:var(--bg)}
-    h2{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.2;margin:0 0 1rem;color:var(--ch)}
-    .kick{color:#9E1F27;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;margin:0}
-    .g2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-    .box{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:1.6rem}.box h3{margin:.6rem 0 .4rem;color:var(--ch)}
-    .ico{display:inline-flex;background:var(--ch);color:#fff;border-radius:10px;padding:.55rem}
-    .box.risk{border-top:5px solid var(--redb)}.box.ok{border-top:5px solid var(--ch)}
-    .for{font-size:.95rem;color:var(--mu);font-weight:650;margin:.2rem 0 .6rem}
-    table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}caption{text-align:left;font-weight:700;padding:0 0 .6rem;color:var(--ch)}
-    th,td{text-align:left;padding:.9rem 1rem;border-bottom:1px solid var(--bd);vertical-align:top}thead th{background:var(--ch);color:#fff}td:last-child{font-weight:650}
-    form{display:grid;gap:1rem}label{font-weight:650;display:block;margin-bottom:.3rem}
-    input{width:100%;padding:.8rem;border:2px solid #4A555B;border-radius:8px;font-size:1rem;background:#fff;color:var(--tx)}
-    .req{color:#9E1F27;font-weight:500;font-size:.9rem}
-    .cta{background:var(--ch);color:#fff}.cta h2,.cta .kick{color:#fff}.cta .kick{color:#FFB3B6}
-    footer{background:var(--dk);color:#E3E7E9;padding:3rem 0 2rem}footer a{color:#fff}footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem 1.2rem}
-    .decl{background:#2E373C;border-radius:12px;padding:1.4rem;margin:1.5rem 0}footer h2{color:#fff;font-size:1.25rem}
-    @media(max-width:860px){.hero .w,.g2{grid-template-columns:1fr}nav{margin-left:0;width:100%}header .btn{display:none}.hero{padding:3rem 0}section{padding:3rem 0}.ghost{display:inline-block;margin:1rem 0 0}table,thead,tbody,tr,th,td{display:block}thead{position:absolute;left:-999px}tr{border-bottom:1px solid var(--bd);padding:.4rem 0}td,tbody th{border:0;padding:.35rem 1rem}tbody th{padding-top:.8rem}}
-  </style>
-</head>
-<body>
-<a class="skip" href="#main">Pular para o conteúdo</a>
-<header>
-  <div class="w">
-    <a class="brand" href="./">
-      <picture>
-        <source srcset="logo-48.webp" type="image/webp">
-        <img src="logo-48.jpg" alt="" width="46" height="46">
-      </picture>
-      <span><span class="t">t</span>-access</span>
-    </a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="#solucoes">Soluções</a></li>
-        <li><a href="#como">Como funciona</a></li>
-        <li><a href="#laudo">Laudo</a></li>
-        <li><a href="#quem">Quem somos</a></li>
-      </ul>
-    </nav>
-    <a class="btn" href="#contato">Agendar diagnóstico</a>
-  </div>
-</header>
-<main id="main">
-  <section class="hero" aria-labelledby="h-hero">
-    <div class="w">
-      <div>
-        <span class="tag">WCAG 2.2 · ABNT NBR 17225 · NBR 17060</span>
-        <h1 id="h-hero">Acessibilidade de verdade, <em>com prova técnica.</em></h1>
-        <p class="sub">Garantimos que seu site e app sejam acessíveis — e provamos isso com laudo.</p>
-        <ul class="ck">
-          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Testes automáticos a cada atualização do seu código (validador VIA)</span></li>
-          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Testes reais feitos por pessoas com deficiência</span></li>
-          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span>Laudo técnico assinado digitalmente e rastreável</span></li>
-        </ul>
-        <a class="btn" href="#contato">Agendar diagnóstico</a>
-        <a class="ghost" href="#laudo">Ver exemplo de laudo</a>
-      </div>
-      <div class="card">
-        <span class="lab">Exemplo ilustrativo</span>
-        <h2 style="font-size:1.3rem;margin:.8rem 0 0">Laudo técnico de acessibilidade</h2>
-        <dl>
-          <dt>Site avaliado</dt><dd>Amostra do seu domínio</dd>
-          <dt>Normas</dt><dd>WCAG 2.2 AA · NBR 17225</dd>
-          <dt>Método</dt><dd>VIA + testes com pessoas com deficiência</dd>
-          <dt>Assinatura</dt><dd>Digital ICP-Brasil + carimbo de tempo</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>t-access — Acessibilidade digital para empresas e instituições</title>
+    <meta
+      name="description"
+      content="A t-access ajuda empresas e instituições a tornar sites e apps acessíveis de verdade. Auditoria WCAG 2.2, método ACTIVA e selo de acessibilidade."
+    />
+    <link rel="canonical" href="https://www.taccess.com.br/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-  <section aria-labelledby="h-risco">
-    <div class="w">
-      <p class="kick">O risco de não agir</p>
-      <h2 id="h-risco">Acessibilidade não é detalhe: é obrigação legal.</h2>
-      <div class="g2">
-        <div class="box risk">
-          <h3>Sem acessibilidade</h3>
-          <ul class="ck">
-            <li><span>A Lei Brasileira de Inclusão (Lei 13.146/2015, art. 63) exige sites acessíveis.</span></li>
-            <li><span>Empresas podem receber notificações e TACs do Ministério Público.</span></li>
-            <li><span>Contratos corporativos e públicos pedem cada vez mais comprovação técnica.</span></li>
-            <li><span>Widgets e “overlays” não corrigem o código e não substituem uma auditoria.</span></li>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.taccess.com.br/" />
+    <meta
+      property="og:title"
+      content="t-access — Acessibilidade digital para empresas e instituições"
+    />
+    <meta
+      property="og:description"
+      content="Auditoria WCAG 2.2, método ACTIVA e selo de acessibilidade. Desde 2011 tornando o mundo digital inclusivo."
+    />
+    <meta property="og:image" content="https://www.taccess.com.br/logo.jpg" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link
+      rel="preload"
+      href="./fonts/atkinson-latin-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "t-access",
+        "url": "https://www.taccess.com.br",
+        "email": "contato@taccess.com.br",
+        "description": "Acessibilidade digital para empresas e instituições. Auditoria WCAG 2.2, método ACTIVA e selo de acessibilidade.",
+        "foundingDate": "2011",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Recife",
+          "addressRegion": "PE",
+          "addressCountry": "BR"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/t-access/",
+          "https://www.instagram.com/t.access/"
+        ]
+      }
+    </script>
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('taccess-theme');
+          if (t === 'dark' || t === 'light') {
+            document.documentElement.setAttribute('data-theme', t);
+          } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+          var lang = localStorage.getItem('taccess-lang');
+          if (lang === 'en' || lang === 'es' || lang === 'fr' || lang === 'pt') {
+            document.documentElement.lang = ({ pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr' })[lang];
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./" data-i18n-aria="brandHome" aria-label="t-access — página inicial">
+          <picture>
+            <source srcset="./logo-48.webp" type="image/webp" />
+            <img
+              src="./logo-48.jpg"
+              alt=""
+              width="44"
+              height="44"
+              fetchpriority="high"
+            />
+          </picture>
+          <span><span class="t">t</span>-access</span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          data-i18n-aria="navOpen" aria-label="Abrir menu"
+         data-i18n="navMenu">
+          Menu
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Principal">
+          <ul>
+            <li><a href="#solucoes" data-i18n="navSolutions">Soluções</a></li>
+            <li><a href="#credibilidade" data-i18n="navCredibility">Credibilidade</a></li>
+            <li><a href="#quem-somos" data-i18n="navAbout">Quem somos</a></li>
+            <li>
+              <a
+                href="https://ranking.taccess.com.br/"
+                rel="noopener noreferrer"
+                 data-i18n="navRanking">Ranking</a
+              >
+            </li>
+            <li><a href="#contato" data-i18n="navContact">Contato</a></li>
           </ul>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" id="lang-switch" role="group" data-i18n-aria="langLabel" aria-label="Idioma">
+            <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" data-lang="es" aria-pressed="false">ES</button>
+            <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+          </div>
+          <button type="button" class="theme-toggle" id="theme-toggle" data-i18n="themeDark">Escuro</button>
+          <a class="btn header-cta" href="#contato" data-i18n="ctaDiag">Diagnóstico gratuito</a>
         </div>
-        <div class="box ok">
-          <h3>Com a t-access + VIA</h3>
-          <ul class="ck">
-            <li><span>Problemas barrados antes de chegar ao ar (GitHub, GitLab, Jenkins).</span></li>
-            <li><span>Laudo técnico pronto para auditorias, jurídico e relatórios ESG.</span></li>
-            <li><span>Testes com NVDA, JAWS e VoiceOver feitos por especialistas com deficiência.</span></li>
-            <li><span>Menos risco e menos retrabalho — com evidência documentada.</span></li>
-          </ul>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="wrap">
+          <p class="eyebrow" data-i18n="heroEyebrow">Desde 2011 — Pioneiras em acessibilidade digital</p>
+          <h1 id="hero-heading">
+            <span data-i18n="heroTitleBefore">Acessibilidade digital </span><span class="accent" data-i18n="heroTitleAccent">de verdade</span>
+          </h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            A t-access ajuda empresas e instituições a tornar sites e aplicativos acessíveis para todas as pessoas. Nossos serviços seguem a ABNT NBR 17225 e as WCAG 2.2, com método ACTIVA e selo de acessibilidade.
+          </p>
+          <div class="hero-cta">
+            <a class="btn" href="#contato" data-i18n="heroCtaPrimary">Solicitar diagnóstico gratuito</a>
+            <a class="btn btn-ghost" href="#solucoes" data-i18n="heroCtaSolutions">Conhecer soluções</a>
+            <a
+              class="btn btn-ghost"
+              href="https://ranking.taccess.com.br/"
+              rel="noopener noreferrer"
+              data-i18n="heroCtaRanking"
+              >Ver ranking de acessibilidade</a
+            >
+          </div>
+          <div class="hero-meta" aria-label="Diferenciais">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5.25-3.5 9.74-7 11-3.5-1.26-7-5.75-7-11V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+              <span data-i18n="metaWcag">WCAG 2.2</span>
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+              <span data-i18n="metaNbr">ABNT NBR 17225</span>
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5.25-3.5 9.74-7 11-3.5-1.26-7-5.75-7-11V6l7-4z"/></svg>
+              <span data-i18n="metaActiva">Método ACTIVA</span>
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              <span data-i18n="metaPcd">230+ PcD capacitadas</span>
+            </span>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="alt" id="solucoes" aria-labelledby="h-sol">
-    <div class="w">
-      <p class="kick">Soluções</p>
-      <h2 id="h-sol">Uma solução para cada parte da sua empresa</h2>
-      <div class="g2">
-        <article class="box">
-          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>
-          <h3>Validador VIA</h3>
-          <p class="for">Para times de tecnologia</p>
-          <p>Testa a acessibilidade a cada commit e pull request e impede que novos problemas cheguem à produção. Funciona via CLI, GitHub Actions e GitLab CI.</p>
-        </article>
-        <article class="box">
-          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
-          <h3>Governança e consultoria</h3>
-          <p class="for">Para jurídico, compliance e ESG</p>
-          <p>Laudos técnicos, Declaração de Acessibilidade, políticas de compras de TI e workshops para lideranças.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+      <section class="band" aria-labelledby="porque-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker" data-i18n="whyKicker">Por que importa</p>
+            <h2 id="porque-heading" data-i18n="whyTitle">Acessibilidade é estratégia, não custo</h2>
+            <p data-i18n="whyDesc">
+              Empresas que investem em acessibilidade digital alcançam mais pessoas, cumprem a legislação e constroem uma marca mais forte.
+            </p>
+          </div>
+          <div class="grid-4">
+            <article class="item">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <h3 data-i18n="why1Title">Inclusão real</h3>
+              <p data-i18n="why1Desc">
+                Mais de 18 milhões de brasileiros com deficiência. Acessibilidade amplia seu público e demonstra responsabilidade social.
+              </p>
+            </article>
+            <article class="item">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5.25-3.5 9.74-7 11-3.5-1.26-7-5.75-7-11V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <h3 data-i18n="why2Title">Conformidade legal</h3>
+              <p data-i18n="why2Desc">
+                A Lei Brasileira de Inclusão (13.146/2015) exige acessibilidade digital. Evite riscos jurídicos e multas.
+              </p>
+            </article>
+            <article class="item">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+              </div>
+              <h3 data-i18n="why3Title">Melhor SEO e UX</h3>
+              <p data-i18n="why3Desc">
+                Sites acessíveis têm melhor desempenho em buscadores, menor taxa de rejeição e maior conversão.
+              </p>
+            </article>
+            <article class="item">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 010 20"/><path d="M12 2a15 15 0 000 20"/></svg>
+              </div>
+              <h3 data-i18n="why4Title">Mercado global</h3>
+              <p data-i18n="why4Desc">
+                Conformidade com WCAG 2.2 e ABNT NBR 17225 abre portas para mercados e compras que exigem acessibilidade.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-  <section id="laudo" aria-labelledby="h-laudo">
-    <div class="w g2">
-      <div>
-        <p class="kick">O laudo</p>
-        <h2 id="h-laudo">Um laudo que você pode mostrar a qualquer auditoria</h2>
-        <ul class="ck">
-          <li><span>Documento técnico formal, assinado digitalmente (ICP-Brasil) e com registro de data e hora.</span></li>
-          <li><span>Combina análise automática do código com testes práticos de pessoas com deficiência.</span></li>
-          <li><span>Resumo executivo em linguagem simples para diretoria e conselho.</span></li>
-          <li><span>Estruturado para apoiar respostas a TACs e notificações administrativas.</span></li>
-        </ul>
-        <a class="btn" href="#contato">Pedir exemplo de laudo</a>
-      </div>
-      <div class="box">
-        <span class="lab">Exemplo ilustrativo</span>
-        <h3>Resumo executivo</h3>
-        <p>O site foi avaliado com o validador VIA e por especialistas com deficiência, usando leitores de tela e navegação por teclado. As barreiras encontradas ficam listadas por prioridade, com orientação de correção.</p>
-      </div>
-    </div>
-  </section>
+      <section id="solucoes" aria-labelledby="solucoes-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker" data-i18n="solKicker">Soluções</p>
+            <h2 id="solucoes-heading" data-i18n="solTitle">Como tornamos seu digital acessível</h2>
+            <p data-i18n="solDesc">
+              Do diagnóstico inicial à certificação, acompanhamos cada etapa da jornada — alinhada à ABNT NBR 17225 e às WCAG 2.2, em linguagem clara para gestores e times técnicos.
+            </p>
+          </div>
+          <div class="grid-3">
+            <article class="item">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              </div>
+              <h3 data-i18n="solViaTitle">VIA — Verificação Inicial de Acessibilidade</h3>
+              <p data-i18n="solViaDesc">
+                Diagnóstico rápido que identifica as principais barreiras de acessibilidade do seu site ou aplicativo, com relatório executivo de prioridades.
+              </p>
+            </article>
+            <article class="item">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <h3 data-i18n="solActivaTitle">ACTIVA — Auditoria Completa</h3>
+              <p data-i18n="solActivaDesc">
+                Auditoria aprofundada baseada nas diretrizes WCAG 2.2 e na ABNT NBR 17225, combinando testes automatizados, revisão manual por especialistas e testes com tecnologias assistivas.
+              </p>
+            </article>
+            <article class="item">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+              </div>
+              <h3 data-i18n="solConsultTitle">Consultoria e Capacitação</h3>
+              <p data-i18n="solConsultDesc">
+                Acompanhamento da equipe de desenvolvimento na correção das barreiras. Treinamentos em acessibilidade para designers, devs e gestores.
+              </p>
+            </article>
+          </div>
 
-  <section class="alt" id="como" aria-labelledby="h-como">
-    <div class="w">
-      <p class="kick">Como funciona</p>
-      <h2 id="h-como">Por que só o scanner automático não basta</h2>
-      <p>Ferramentas automáticas detectam apenas parte dos problemas de acessibilidade. Por isso unimos automação e testes humanos.</p>
-      <table>
-        <caption>Comparação entre ferramentas genéricas e t-access + VIA</caption>
-        <thead>
-          <tr><th scope="col">Critério</th><th scope="col">Ferramentas genéricas / overlays</th><th scope="col">t-access + VIA</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Cobertura</th><td>Só o que a máquina detecta</td><td>Automação + testes com pessoas com deficiência</td></tr>
-          <tr><th scope="row">Integração ao desenvolvimento</th><td>Normalmente após publicar</td><td>Bloqueio no pull request</td></tr>
-          <tr><th scope="row">Evidência</th><td>Painéis sem assinatura</td><td>Laudo técnico assinado</td></tr>
-          <tr><th scope="row">Privacidade</th><td>Scripts de terceiros no seu site</td><td>Nenhum script injetado; alinhado à LGPD</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+          <div class="seal-panel">
+            <div class="seal-intro">
+              <h3 data-i18n="seal.title">Selo ACTIVA-S</h3>
+              <p data-i18n="seal.desc">
+                Certificação de acessibilidade que atesta a conformidade do seu
+                site ou app com as diretrizes WCAG 2.2 no nível certificado.
+              </p>
+            </div>
+            <div class="levels" role="list" data-i18n-aria="levelsLabel" aria-label="Níveis do Selo ACTIVA-S">
+              <article class="level level-a" role="listitem">
+                <p class="level-label" data-i18n="seal.levelLabel">Nível</p>
+                <p class="level-code">A</p>
+                <p class="level-desc" data-i18n="seal.a">
+                  Barreiras críticas eliminadas
+                </p>
+              </article>
+              <article class="level level-aa" role="listitem">
+                <p class="level-label" data-i18n="seal.levelLabel">Nível</p>
+                <p class="level-code">AA</p>
+                <p class="level-desc" data-i18n="seal.aa">
+                  Padrão recomendado pela legislação
+                </p>
+              </article>
+              <article class="level level-aaa" role="listitem">
+                <p class="level-label" data-i18n="seal.levelLabel">Nível</p>
+                <p class="level-code">AAA</p>
+                <p class="level-desc" data-i18n="seal.aaa">
+                  Nível máximo de conformidade
+                </p>
+              </article>
+            </div>
+            <a class="btn btn-ghost" href="./ACTIVA-S-t-access.pdf" data-i18n="seal.pdf">
+              Baixar documento do Selo ACTIVA-S (PDF)
+            </a>
+          </div>
+        </div>
+      </section>
 
-  <section id="quem" aria-labelledby="h-quem">
-    <div class="w">
-      <p class="kick">Quem somos</p>
-      <h2 id="h-quem">Fundada por especialistas com mais de 20 anos em qualidade de software</h2>
-      <div class="g2">
-        <article class="box">
-          <h3>CEO e cofundadora</h3>
-          <p class="for">Qualidade de software, conformidade e governança</p>
-          <p>Conduz a relação com jurídico, compliance e a direção do trabalho de auditoria.</p>
-        </article>
-        <article class="box">
-          <h3>CTO e cofundadora</h3>
-          <p class="for">Criadora do validador VIA</p>
-          <p>Responde pela engenharia dos testes automáticos e pela integração com o desenvolvimento.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+      <section class="band" aria-labelledby="passos-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker" data-i18n="stepsKicker">Processo</p>
+            <h2 id="passos-heading" data-i18n="stepsTitle">Acessibilidade em 3 passos</h2>
+            <p data-i18n="stepsDesc">Um processo claro e estruturado do diagnóstico à certificação.</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <h3 data-i18n="step1Title">Diagnóstico</h3>
+              <p data-i18n="step1Desc">
+                Avaliamos seu site ou app e entregamos um relatório com as barreiras de acessibilidade encontradas e as prioridades de correção.
+              </p>
+            </article>
+            <article class="step">
+              <h3 data-i18n="step2Title">Correção assistida</h3>
+              <p data-i18n="step2Desc">
+                Acompanhamos sua equipe na implementação das melhorias, com consultoria técnica e validação contínua das correções.
+              </p>
+            </article>
+            <article class="step">
+              <h3 data-i18n="step3Title">Certificação</h3>
+              <p data-i18n="step3Desc">
+                Após a conformidade, emitimos o Selo ACTIVA-S no nível alcançado (A, AA ou AAA), atestando a acessibilidade do seu produto digital.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-  <section class="cta" id="contato" aria-labelledby="h-cta">
-    <div class="w g2">
-      <div>
-        <h2 id="h-cta">Agende um diagnóstico de 30 minutos</h2>
-        <ul class="ck">
-          <li><span>Analisamos uma amostra do seu site ou app.</span></li>
-          <li><span>Mostramos os principais riscos e o que corrigir primeiro.</span></li>
-          <li><span>Sigilo garantido (NDA) e dados tratados conforme a LGPD.</span></li>
-        </ul>
+      <section id="credibilidade" aria-labelledby="porque-taccess-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker" data-i18n="credKicker">Credibilidade</p>
+            <h2 id="porque-taccess-heading" data-i18n="credTitle">Por que a t-access</h2>
+            <p data-i18n="credDesc">
+              Mais de uma década de experiência transformando a acessibilidade digital no Brasil.
+            </p>
+          </div>
+          <div class="grid-4">
+            <article class="item">
+              <h3 data-i18n="cred1Title">Especialistas dedicadas</h3>
+              <p data-i18n="cred1Desc">
+                Equipe com PhD e mestrado em acessibilidade digital, com mais de 25 anos de experiência combinada em STEM.
+              </p>
+            </article>
+            <article class="item">
+              <h3 data-i18n="cred2Title">Testes reais</h3>
+              <p data-i18n="cred2Desc">
+                Combinamos testes automatizados com revisão manual e testes com tecnologias assistivas — leitores de tela, navegação por teclado e mais.
+              </p>
+            </article>
+            <article class="item">
+              <h3 data-i18n="cred3Title">Impacto social</h3>
+              <p data-i18n="cred3Desc">
+                Mais de 230 pessoas com deficiência capacitadas em nossos programas de formação, com mentoria individual por 6 meses.
+              </p>
+            </article>
+            <article class="item">
+              <h3 data-i18n="cred4Title">Reconhecimento internacional</h3>
+              <p data-i18n="cred4Desc">
+                Palestras em conferências internacionais, finalista do programa Accelerate 2030 da ONU e presença no VivaTech Paris.
+              </p>
+            </article>
+          </div>
+
+          <div class="section-head" style="margin-top: 3rem; margin-bottom: 1.25rem">
+            <h2 id="clientes-heading" style="font-size: 1.5rem" data-i18n="clientsTitle">Quem confia na t-access</h2>
+            <p data-i18n="clientsDesc">
+              Empresas, governos e instituições de ensino que escolheram a t-access para tornar seus produtos digitais acessíveis.
+            </p>
+          </div>
+          <div class="clients" aria-labelledby="clientes-heading">
+            <div class="client">SERPRO</div>
+            <div class="client">C.E.S.A.R</div>
+            <div class="client">Porto Digital</div>
+            <div class="client">Senac</div>
+            <div class="client">Senac Rio</div>
+            <div class="client">Tempest</div>
+            <div class="client">Sebrae</div>
+            <div class="client">CERS</div>
+            <div class="client">Coopavel</div>
+            <div class="client">Joy Street</div>
+            <div class="client">Recrut.AI</div>
+            <div class="client">Educandus</div>
+            <div class="client">Neuron</div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 2rem">
+            <article class="item">
+              <h3 data-i18n="academicTitle">Produção acadêmica</h3>
+              <div class="stats">
+                <div class="stat"><strong>1</strong><span data-i18n="academicBook">Livro publicado</span></div>
+                <div class="stat"><strong>14</strong><span data-i18n="academicPapers">Artigos científicos</span></div>
+                <div class="stat"><strong>27</strong><span data-i18n="academicTalks">Palestras</span></div>
+              </div>
+              <p data-i18n="academicNote">
+                Livro “Teste de Acessibilidade” (Virginia Chalegre) e publicações em Novas Edições Acadêmicas, além de conferências internacionais.
+              </p>
+            </article>
+            <article class="item">
+              <h3 data-i18n="awardsTitle">Prêmios e reconhecimentos</h3>
+              <div class="awards" style="margin-top: 0">
+                <div class="award"><div class="year">2016</div><p class="title">Prêmio Empreendedorismo Recife</p></div>
+                <div class="award"><div class="year">2017</div><p class="title">Finalista Accelerate 2030 (ONU)</p></div>
+                <div class="award"><div class="year">2020</div><p class="title">Orçamento Participativo — Lisboa</p></div>
+                <div class="award"><div class="year">2023</div><p class="title">Vencedora Desafio ASG ABDI BIOTIC</p></div>
+                <div class="award"><div class="year">2024</div><p class="title">TECeM + Campus Party Nordeste</p></div>
+                <div class="award"><div class="year">2025</div><p class="title">Startup nE Sebrae + VivaTech Paris</p></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="quem-somos" class="band" aria-labelledby="quem-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker" data-i18n="aboutKicker">Quem somos</p>
+            <h2 id="quem-heading" data-i18n="aboutTitle">Fundadoras e especialistas</h2>
+            <p data-i18n="aboutDesc">Desde 2011 liderando a transformação da acessibilidade digital no Brasil.</p>
+          </div>
+          <div class="grid-2" style="max-width: 52rem; margin-inline: auto">
+            <article class="founder">
+              <div class="avatar" aria-hidden="true">VC</div>
+              <h3>Virginia Chalegre</h3>
+              <p class="role" data-i18n="roleCeo">CEO e fundadora</p>
+              <p data-i18n="bioVc">
+                PhD em Acessibilidade Digital. Autora do livro “Teste de Acessibilidade”. 25 anos de experiência em STEM. Finalista Portuguese Women in Tech — Engineering 2023.
+              </p>
+            </article>
+            <article class="founder">
+              <div class="avatar" aria-hidden="true">TK</div>
+              <h3>Tarciana Katter</h3>
+              <p class="role" data-i18n="roleCto">CTO e fundadora</p>
+              <p data-i18n="bioTk">
+                Mestre em testes de segurança baseados em requisitos. 19 anos de experiência em tecnologia. Especialista em testes de acessibilidade e arquiteta de testes de sistema.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker" data-i18n="faqKicker">FAQ</p>
+            <h2 id="faq-heading" data-i18n="faqTitle">Perguntas frequentes</h2>
+            <p data-i18n="faqDesc">Tire suas principais dúvidas sobre acessibilidade digital e nossos serviços.</p>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary data-i18n="faq1q">O que é acessibilidade digital?</summary>
+              <p class="answer" data-i18n="faq1a">
+                Acessibilidade digital significa projetar e desenvolver sites,
+                aplicativos e conteúdos digitais que possam ser utilizados por
+                todas as pessoas, incluindo aquelas com deficiência visual,
+                auditiva, motora ou cognitiva.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq2q">A minha empresa é obrigada a ter um site acessível?</summary>
+              <p class="answer" data-i18n="faq2a">
+                No Brasil, a Lei Brasileira de Inclusão (Lei 13.146/2015)
+                determina que sites de empresas com atuação no território
+                nacional devem ser acessíveis. Além disso, a acessibilidade é
+                uma exigência para órgãos públicos e pode ser cobrada em
+                licitações.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq3q">O que é WCAG 2.2?</summary>
+              <p class="answer" data-i18n="faq3a">
+                WCAG 2.2 (Web Content Accessibility Guidelines) é a versão mais
+                recente das diretrizes internacionais de acessibilidade para
+                conteúdo web, publicadas pelo W3C. Define critérios de sucesso
+                em três níveis: A, AA e AAA.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq4q">Como a ABNT NBR 17225 entra nos serviços da t-access?</summary>
+              <p class="answer" data-i18n="faq4a">
+                A ABNT NBR 17225 é a norma brasileira de acessibilidade para
+                conteúdo web. Usamos seus requisitos, junto com as WCAG 2.2,
+                para orientar auditorias, priorizar correções e apoiar decisões
+                de gestores com evidência técnica clara.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq5q">Qual a diferença entre os selos A, AA e AAA?</summary>
+              <p class="answer" data-i18n="faq5a">
+                O nível A cobre as barreiras mais críticas, o AA é o padrão
+                recomendado para a maioria dos sites (exigido por lei em vários
+                países), e o AAA é o nível mais elevado de conformidade,
+                indicado para públicos específicos.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq6q">Quanto tempo leva uma auditoria de acessibilidade?</summary>
+              <p class="answer" data-i18n="faq6a">
+                Depende do tamanho e complexidade do site ou aplicativo. Em
+                geral, uma auditoria completa leva de 2 a 6 semanas, incluindo
+                testes automatizados, revisão manual e testes com tecnologias
+                assistivas.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq7q">Vocês corrigem os problemas encontrados?</summary>
+              <p class="answer" data-i18n="faq7a">
+                Sim. Além de identificar as barreiras, oferecemos consultoria
+                para correção e podemos acompanhar a equipe de desenvolvimento
+                na implementação das melhorias necessárias.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq8q">O que é o Selo ACTIVA-S?</summary>
+              <p class="answer" data-i18n="faq8a">
+                O Selo ACTIVA-S é a certificação de acessibilidade da t-access,
+                baseada no método ACTIVA. Ele atesta que o seu site ou app
+                passou por auditoria completa e atende aos critérios de
+                conformidade WCAG 2.2 no nível certificado.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" class="band" aria-labelledby="contato-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker" data-i18n="contactKicker">Contato</p>
+            <h2 id="contato-heading" data-i18n="contactTitle">Fale conosco</h2>
+            <p data-i18n="contactDesc">
+              Solicite um diagnóstico gratuito ou tire suas dúvidas. Respondemos em até 24 horas úteis.
+            </p>
+          </div>
+
+          <form class="form" id="contato-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name"><span data-i18n="labelName">Nome</span> <span class="req" data-i18n="required">(obrigatório)</span></label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  required
+                  data-i18n-placeholder="phName"
+                  placeholder="Seu nome"
+                />
+              </div>
+              <div class="field">
+                <label for="email"><span data-i18n="labelEmail">E-mail</span> <span class="req" data-i18n="required">(obrigatório)</span></label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  data-i18n-placeholder="phEmail"
+                  placeholder="seu@email.com"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="company" data-i18n="labelCompany">Empresa</label>
+              <input
+                id="company"
+                name="company"
+                type="text"
+                autocomplete="organization"
+                data-i18n-placeholder="phCompany"
+                placeholder="Nome da empresa"
+              />
+            </div>
+            <div class="field">
+              <label for="message"><span data-i18n="labelMessage">Mensagem</span> <span class="req" data-i18n="required">(obrigatório)</span></label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                data-i18n-placeholder="phMessage"
+                placeholder="Como podemos ajudar?"
+              ></textarea>
+              <span class="hint" data-i18n="formHint">Campos marcados como obrigatórios precisam ser preenchidos.</span>
+            </div>
+            <p
+              class="form-status"
+              id="form-status"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            ></p>
+            <button class="btn" type="submit" data-i18n="formSend">Enviar mensagem</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <h2>t-access</h2>
+            <p data-i18n="footerBlurb">
+              Acessibilidade digital para empresas e instituições. Auditoria WCAG 2.2, ABNT NBR 17225, método ACTIVA e selo de acessibilidade.
+            </p>
+          </div>
+          <div>
+            <h2 data-i18n="footerNav">Navegação</h2>
+            <ul>
+              <li><a href="#solucoes" data-i18n="navSolutions">Soluções</a></li>
+              <li><a href="#credibilidade" data-i18n="navCredibility">Credibilidade</a></li>
+              <li><a href="#quem-somos" data-i18n="navAbout">Quem somos</a></li>
+              <li>
+                <a
+                  href="https://ranking.taccess.com.br/"
+                  rel="noopener noreferrer"
+                  data-i18n="navRanking"
+                  >Ranking</a
+                >
+              </li>
+              <li><a href="#contato" data-i18n="navContact">Contato</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 data-i18n="footerContact">Contato</h2>
+            <ul>
+              <li><a href="mailto:contato@taccess.com.br">contato@taccess.com.br</a></li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/company/t-access/"
+                  rel="noopener noreferrer"
+                  >LinkedIn</a
+                >
+              </li>
+              <li>
+                <a href="https://www.instagram.com/t.access/" rel="noopener noreferrer"
+                  >Instagram</a
+                >
+              </li>
+              <li>
+                <a href="./ACTIVA-S-t-access.pdf" data-i18n="footerPdf">Selo ACTIVA-S (PDF)</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class="footer-copy" data-i18n="footerCopy">
+          © 2011–2026 t-access. Recife, PE — Brasil. Todos os direitos reservados.
+        </p>
       </div>
-      <div class="box">
-        <form action="contato.php" method="post">
-          <input type="hidden" name="origem" value="taccess.com.br">
-          <div><label for="n">Nome <span class="req">(obrigatório)</span></label><input id="n" name="nome" autocomplete="name" required></div>
-          <div><label for="e">E-mail corporativo <span class="req">(obrigatório)</span></label><input id="e" name="email" type="email" autocomplete="email" required></div>
-          <div><label for="c">Empresa <span class="req">(obrigatório)</span></label><input id="c" name="empresa" autocomplete="organization" required></div>
-          <div><label for="f">Cargo</label><input id="f" name="cargo" autocomplete="organization-title"></div>
-          <div><label for="u">Site ou app para análise</label><input id="u" name="url" type="url" inputmode="url"></div>
-          <button class="btn" type="submit">Agendar diagnóstico</button>
-        </form>
-      </div>
-    </div>
-  </section>
-</main>
-<footer>
-  <div class="w">
-    <p class="brand" style="margin:0 0 .4rem"><span class="t">t</span>-access</p>
-    <p>Engenharia de acessibilidade digital.</p>
-    <div class="decl" id="declaracao">
-      <h2>Declaração de Acessibilidade</h2>
-      <p>A t-access se compromete a manter este site acessível a todas as pessoas, seguindo as WCAG 2.2 nível AA e a ABNT NBR 17225. O site é testado com ferramentas automáticas e com leitores de tela (NVDA, VoiceOver), navegação por teclado e ampliação de até 200%. Encontrou alguma barreira? Use o formulário de contato nesta página.</p>
-    </div>
-    <nav aria-label="Rodapé">
-      <ul>
-        <li><a href="#solucoes">Soluções</a></li>
-        <li><a href="#laudo">Laudo</a></li>
-        <li><a href="#quem">Quem somos</a></li>
-        <li><a href="https://ranking.taccess.com.br/">Ranking</a></li>
-        <li><a href="#declaracao">Declaração de Acessibilidade</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-    </nav>
-    <p>© 2026 t-access. VIA® é marca registrada.</p>
-  </div>
-</footer>
-</body>
+    </footer>
+
+    <aside id="vlibras-root" data-i18n-aria="vlibras" aria-label="Widget VLibras — tradução em Libras"></aside>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
