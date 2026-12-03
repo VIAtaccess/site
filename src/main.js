@@ -1,6 +1,25 @@
 import './styles.css';
+import { initI18n } from './i18n.js';
 
 const THEME_KEY = 'taccess-theme';
+
+function syncThemeButton() {
+  const root = document.documentElement;
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const dark = root.getAttribute('data-theme') === 'dark';
+  const i18n = window.__taccessI18n;
+  btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  if (i18n?.t) {
+    btn.textContent = dark ? i18n.t('themeLight') : i18n.t('themeDark');
+    btn.setAttribute(
+      'aria-label',
+      dark ? i18n.t('themeToLight') : i18n.t('themeToDark'),
+    );
+  } else {
+    btn.textContent = dark ? 'Claro' : 'Escuro';
+  }
+}
 
 function initTheme() {
   const root = document.documentElement;
@@ -11,23 +30,15 @@ function initTheme() {
   const btn = document.getElementById('theme-toggle');
   if (!btn) return;
 
-  const syncLabel = () => {
-    const dark = root.getAttribute('data-theme') === 'dark';
-    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    btn.textContent = dark ? 'Claro' : 'Escuro';
-    btn.setAttribute(
-      'aria-label',
-      dark ? 'Ativar tema claro' : 'Ativar tema escuro',
-    );
-  };
-
-  syncLabel();
+  syncThemeButton();
   btn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     localStorage.setItem(THEME_KEY, next);
-    syncLabel();
+    syncThemeButton();
   });
+
+  document.addEventListener('taccess:langchange', syncThemeButton);
 }
 
 function initNav() {
@@ -61,6 +72,7 @@ async function initBelowFold() {
 }
 
 function boot() {
+  initI18n();
   initTheme();
   initNav();
 

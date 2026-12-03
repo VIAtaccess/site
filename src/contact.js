@@ -1,3 +1,7 @@
+function msg(key, fallback) {
+  return window.__taccessI18n?.t?.(key) ?? fallback;
+}
+
 export function initContactForm() {
   const form = document.getElementById('contato-form');
   const status = document.getElementById('form-status');
@@ -6,7 +10,7 @@ export function initContactForm() {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     status.dataset.state = 'sending';
-    status.textContent = 'Enviando mensagem…';
+    status.textContent = msg('formSending', 'Enviando mensagem…');
 
     try {
       const response = await fetch('./contato.php', {
@@ -17,18 +21,24 @@ export function initContactForm() {
 
       if (response.ok) {
         status.dataset.state = 'success';
-        status.textContent =
-          'Mensagem enviada! Obrigada pelo contato. Retornaremos em breve.';
+        status.textContent = msg(
+          'formSuccess',
+          'Mensagem enviada! Obrigada pelo contato. Retornaremos em breve.',
+        );
         form.reset();
       } else {
         status.dataset.state = 'error';
-        status.textContent =
-          'Não foi possível enviar agora. Tente novamente ou escreva para contato@taccess.com.br.';
+        status.textContent = msg(
+          'formError',
+          'Não foi possível enviar agora. Tente novamente ou escreva para contato@taccess.com.br.',
+        );
       }
     } catch {
       status.dataset.state = 'error';
-      status.textContent =
-        'Falha de conexão. Verifique sua rede e tente novamente.';
+      status.textContent = msg(
+        'formOffline',
+        'Falha de conexão. Verifique sua rede e tente novamente.',
+      );
     }
   });
 }

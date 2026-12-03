@@ -61,17 +61,23 @@
           var t = localStorage.getItem('taccess-theme');
           if (t === 'dark' || t === 'light') {
             document.documentElement.setAttribute('data-theme', t);
+          } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+          var lang = localStorage.getItem('taccess-lang');
+          if (lang === 'en' || lang === 'es' || lang === 'fr' || lang === 'pt') {
+            document.documentElement.lang = ({ pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr' })[lang];
           }
         } catch (e) {}
       })();
     </script>
   </head>
   <body>
-    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
 
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="./" aria-label="t-access — página inicial">
+        <a class="brand" href="./" data-i18n-aria="brandHome" aria-label="t-access — página inicial">
           <picture>
             <source srcset="./logo-48.webp" type="image/webp" />
             <img
@@ -91,30 +97,36 @@
           id="nav-toggle"
           aria-controls="site-nav"
           aria-expanded="false"
-          aria-label="Abrir menu"
-        >
+          data-i18n-aria="navOpen" aria-label="Abrir menu"
+         data-i18n="navMenu">
           Menu
         </button>
 
         <nav class="site-nav" id="site-nav" aria-label="Principal">
           <ul>
-            <li><a href="#solucoes">Soluções</a></li>
-            <li><a href="#credibilidade">Credibilidade</a></li>
-            <li><a href="#quem-somos">Quem somos</a></li>
+            <li><a href="#solucoes" data-i18n="navSolutions">Soluções</a></li>
+            <li><a href="#credibilidade" data-i18n="navCredibility">Credibilidade</a></li>
+            <li><a href="#quem-somos" data-i18n="navAbout">Quem somos</a></li>
             <li>
               <a
                 href="https://ranking.taccess.com.br/"
                 rel="noopener noreferrer"
-                >Ranking</a
+                 data-i18n="navRanking">Ranking</a
               >
             </li>
-            <li><a href="#contato">Contato</a></li>
+            <li><a href="#contato" data-i18n="navContact">Contato</a></li>
           </ul>
         </nav>
 
         <div class="header-actions">
-          <button type="button" class="theme-toggle" id="theme-toggle">Escuro</button>
-          <a class="btn header-cta" href="#contato">Diagnóstico gratuito</a>
+          <div class="lang-switch" id="lang-switch" role="group" data-i18n-aria="langLabel" aria-label="Idioma">
+            <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" data-lang="es" aria-pressed="false">ES</button>
+            <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+          </div>
+          <button type="button" class="theme-toggle" id="theme-toggle" data-i18n="themeDark">Escuro</button>
+          <a class="btn header-cta" href="#contato" data-i18n="ctaDiag">Diagnóstico gratuito</a>
         </div>
       </div>
     </header>
@@ -122,23 +134,21 @@
     <main id="conteudo">
       <section class="hero" aria-labelledby="hero-heading">
         <div class="wrap">
-          <p class="eyebrow">Desde 2011 — Pioneiras em acessibilidade digital</p>
+          <p class="eyebrow" data-i18n="heroEyebrow">Desde 2011 — Pioneiras em acessibilidade digital</p>
           <h1 id="hero-heading">
-            Acessibilidade digital <span class="accent">de verdade</span>
+            <span data-i18n="heroTitleBefore">Acessibilidade digital </span><span class="accent" data-i18n="heroTitleAccent">de verdade</span>
           </h1>
-          <p class="hero-lead">
-            A t-access ajuda empresas e instituições a tornar sites e aplicativos
-            acessíveis para todas as pessoas. Nossos serviços seguem a
-            <strong>ABNT NBR 17225</strong> e as <strong>WCAG 2.2</strong>, com
-            método ACTIVA e selo de acessibilidade.
+          <p class="hero-lead" data-i18n="heroLead">
+            A t-access ajuda empresas e instituições a tornar sites e aplicativos acessíveis para todas as pessoas. Nossos serviços seguem a ABNT NBR 17225 e as WCAG 2.2, com método ACTIVA e selo de acessibilidade.
           </p>
           <div class="hero-cta">
-            <a class="btn" href="#contato">Solicitar diagnóstico gratuito</a>
-            <a class="btn btn-ghost" href="#solucoes">Conhecer soluções</a>
+            <a class="btn" href="#contato" data-i18n="heroCtaPrimary">Solicitar diagnóstico gratuito</a>
+            <a class="btn btn-ghost" href="#solucoes" data-i18n="heroCtaSolutions">Conhecer soluções</a>
             <a
               class="btn btn-ghost"
               href="https://ranking.taccess.com.br/"
               rel="noopener noreferrer"
+              data-i18n="heroCtaRanking"
               >Ver ranking de acessibilidade</a
             >
           </div>
@@ -166,11 +176,10 @@
       <section class="band" aria-labelledby="porque-heading">
         <div class="wrap">
           <div class="section-head">
-            <p class="kicker">Por que importa</p>
-            <h2 id="porque-heading">Acessibilidade é estratégia, não custo</h2>
-            <p>
-              Empresas que investem em acessibilidade digital alcançam mais
-              pessoas, cumprem a legislação e constroem uma marca mais forte.
+            <p class="kicker" data-i18n="whyKicker">Por que importa</p>
+            <h2 id="porque-heading" data-i18n="whyTitle">Acessibilidade é estratégia, não custo</h2>
+            <p data-i18n="whyDesc">
+              Empresas que investem em acessibilidade digital alcançam mais pessoas, cumprem a legislação e constroem uma marca mais forte.
             </p>
           </div>
           <div class="grid-4">
@@ -178,40 +187,36 @@
               <div class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
               </div>
-              <h3>Inclusão real</h3>
-              <p>
-                Mais de 18 milhões de brasileiros com deficiência. Acessibilidade
-                amplia seu público e demonstra responsabilidade social.
+              <h3 data-i18n="why1Title">Inclusão real</h3>
+              <p data-i18n="why1Desc">
+                Mais de 18 milhões de brasileiros com deficiência. Acessibilidade amplia seu público e demonstra responsabilidade social.
               </p>
             </article>
             <article class="item">
               <div class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5.25-3.5 9.74-7 11-3.5-1.26-7-5.75-7-11V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
               </div>
-              <h3>Conformidade legal</h3>
-              <p>
-                A Lei Brasileira de Inclusão (13.146/2015) exige acessibilidade
-                digital. Evite riscos jurídicos e multas.
+              <h3 data-i18n="why2Title">Conformidade legal</h3>
+              <p data-i18n="why2Desc">
+                A Lei Brasileira de Inclusão (13.146/2015) exige acessibilidade digital. Evite riscos jurídicos e multas.
               </p>
             </article>
             <article class="item">
               <div class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
               </div>
-              <h3>Melhor SEO e UX</h3>
-              <p>
-                Sites acessíveis têm melhor desempenho em buscadores, menor taxa
-                de rejeição e maior conversão.
+              <h3 data-i18n="why3Title">Melhor SEO e UX</h3>
+              <p data-i18n="why3Desc">
+                Sites acessíveis têm melhor desempenho em buscadores, menor taxa de rejeição e maior conversão.
               </p>
             </article>
             <article class="item">
               <div class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 010 20"/><path d="M12 2a15 15 0 000 20"/></svg>
               </div>
-              <h3>Mercado global</h3>
-              <p>
-                Conformidade com WCAG 2.2 e ABNT NBR 17225 abre portas para
-                mercados e compras que exigem acessibilidade.
+              <h3 data-i18n="why4Title">Mercado global</h3>
+              <p data-i18n="why4Desc">
+                Conformidade com WCAG 2.2 e ABNT NBR 17225 abre portas para mercados e compras que exigem acessibilidade.
               </p>
             </article>
           </div>
@@ -221,12 +226,10 @@
       <section id="solucoes" aria-labelledby="solucoes-heading">
         <div class="wrap">
           <div class="section-head">
-            <p class="kicker">Soluções</p>
-            <h2 id="solucoes-heading">Como tornamos seu digital acessível</h2>
-            <p>
-              Do diagnóstico inicial à certificação, acompanhamos cada etapa da
-              jornada — alinhada à ABNT NBR 17225 e às WCAG 2.2, em linguagem
-              clara para gestores e times técnicos.
+            <p class="kicker" data-i18n="solKicker">Soluções</p>
+            <h2 id="solucoes-heading" data-i18n="solTitle">Como tornamos seu digital acessível</h2>
+            <p data-i18n="solDesc">
+              Do diagnóstico inicial à certificação, acompanhamos cada etapa da jornada — alinhada à ABNT NBR 17225 e às WCAG 2.2, em linguagem clara para gestores e times técnicos.
             </p>
           </div>
           <div class="grid-3">
@@ -234,47 +237,63 @@
               <div class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
               </div>
-              <h3>VIA — Verificação Inicial de Acessibilidade</h3>
-              <p>
-                Diagnóstico rápido que identifica as principais barreiras de
-                acessibilidade do seu site ou aplicativo, com relatório
-                executivo de prioridades.
+              <h3 data-i18n="solViaTitle">VIA — Verificação Inicial de Acessibilidade</h3>
+              <p data-i18n="solViaDesc">
+                Diagnóstico rápido que identifica as principais barreiras de acessibilidade do seu site ou aplicativo, com relatório executivo de prioridades.
               </p>
             </article>
             <article class="item">
               <div class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12l2 2 4-4"/></svg>
               </div>
-              <h3>ACTIVA — Auditoria Completa</h3>
-              <p>
-                Auditoria aprofundada baseada nas diretrizes WCAG 2.2 e na
-                ABNT NBR 17225, combinando testes automatizados, revisão manual
-                por especialistas e testes com tecnologias assistivas.
+              <h3 data-i18n="solActivaTitle">ACTIVA — Auditoria Completa</h3>
+              <p data-i18n="solActivaDesc">
+                Auditoria aprofundada baseada nas diretrizes WCAG 2.2 e na ABNT NBR 17225, combinando testes automatizados, revisão manual por especialistas e testes com tecnologias assistivas.
               </p>
             </article>
             <article class="item">
               <div class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
               </div>
-              <h3>Consultoria e Capacitação</h3>
-              <p>
-                Acompanhamento da equipe de desenvolvimento na correção das
-                barreiras. Treinamentos em acessibilidade para designers, devs e
-                gestores.
+              <h3 data-i18n="solConsultTitle">Consultoria e Capacitação</h3>
+              <p data-i18n="solConsultDesc">
+                Acompanhamento da equipe de desenvolvimento na correção das barreiras. Treinamentos em acessibilidade para designers, devs e gestores.
               </p>
             </article>
           </div>
 
-          <div class="seal-box" style="margin-top: 1.5rem">
-            <div>
-              <h3 style="margin: 0; color: var(--text-strong)">Selo ACTIVA-S</h3>
-              <p>
+          <div class="seal-panel">
+            <div class="seal-intro">
+              <h3 data-i18n="seal.title">Selo ACTIVA-S</h3>
+              <p data-i18n="seal.desc">
                 Certificação de acessibilidade que atesta a conformidade do seu
-                site ou app com as diretrizes WCAG 2.2 no nível certificado
-                (A, AA ou AAA).
+                site ou app com as diretrizes WCAG 2.2 no nível certificado.
               </p>
             </div>
-            <a class="btn btn-ghost" href="./ACTIVA-S-t-access.pdf">
+            <div class="levels" role="list" data-i18n-aria="levelsLabel" aria-label="Níveis do Selo ACTIVA-S">
+              <article class="level level-a" role="listitem">
+                <p class="level-label" data-i18n="seal.levelLabel">Nível</p>
+                <p class="level-code">A</p>
+                <p class="level-desc" data-i18n="seal.a">
+                  Barreiras críticas eliminadas
+                </p>
+              </article>
+              <article class="level level-aa" role="listitem">
+                <p class="level-label" data-i18n="seal.levelLabel">Nível</p>
+                <p class="level-code">AA</p>
+                <p class="level-desc" data-i18n="seal.aa">
+                  Padrão recomendado pela legislação
+                </p>
+              </article>
+              <article class="level level-aaa" role="listitem">
+                <p class="level-label" data-i18n="seal.levelLabel">Nível</p>
+                <p class="level-code">AAA</p>
+                <p class="level-desc" data-i18n="seal.aaa">
+                  Nível máximo de conformidade
+                </p>
+              </article>
+            </div>
+            <a class="btn btn-ghost" href="./ACTIVA-S-t-access.pdf" data-i18n="seal.pdf">
               Baixar documento do Selo ACTIVA-S (PDF)
             </a>
           </div>
@@ -284,32 +303,27 @@
       <section class="band" aria-labelledby="passos-heading">
         <div class="wrap">
           <div class="section-head">
-            <p class="kicker">Processo</p>
-            <h2 id="passos-heading">Acessibilidade em 3 passos</h2>
-            <p>Um processo claro e estruturado do diagnóstico à certificação.</p>
+            <p class="kicker" data-i18n="stepsKicker">Processo</p>
+            <h2 id="passos-heading" data-i18n="stepsTitle">Acessibilidade em 3 passos</h2>
+            <p data-i18n="stepsDesc">Um processo claro e estruturado do diagnóstico à certificação.</p>
           </div>
           <div class="steps">
             <article class="step">
-              <h3>Diagnóstico</h3>
-              <p>
-                Avaliamos seu site ou app e entregamos um relatório com as
-                barreiras de acessibilidade encontradas e as prioridades de
-                correção.
+              <h3 data-i18n="step1Title">Diagnóstico</h3>
+              <p data-i18n="step1Desc">
+                Avaliamos seu site ou app e entregamos um relatório com as barreiras de acessibilidade encontradas e as prioridades de correção.
               </p>
             </article>
             <article class="step">
-              <h3>Correção assistida</h3>
-              <p>
-                Acompanhamos sua equipe na implementação das melhorias, com
-                consultoria técnica e validação contínua das correções.
+              <h3 data-i18n="step2Title">Correção assistida</h3>
+              <p data-i18n="step2Desc">
+                Acompanhamos sua equipe na implementação das melhorias, com consultoria técnica e validação contínua das correções.
               </p>
             </article>
             <article class="step">
-              <h3>Certificação</h3>
-              <p>
-                Após a conformidade, emitimos o Selo ACTIVA-S no nível alcançado
-                (A, AA ou AAA), atestando a acessibilidade do seu produto
-                digital.
+              <h3 data-i18n="step3Title">Certificação</h3>
+              <p data-i18n="step3Desc">
+                Após a conformidade, emitimos o Selo ACTIVA-S no nível alcançado (A, AA ou AAA), atestando a acessibilidade do seu produto digital.
               </p>
             </article>
           </div>
@@ -319,50 +333,43 @@
       <section id="credibilidade" aria-labelledby="porque-taccess-heading">
         <div class="wrap">
           <div class="section-head">
-            <p class="kicker">Credibilidade</p>
-            <h2 id="porque-taccess-heading">Por que a t-access</h2>
-            <p>
-              Mais de uma década de experiência transformando a acessibilidade
-              digital no Brasil.
+            <p class="kicker" data-i18n="credKicker">Credibilidade</p>
+            <h2 id="porque-taccess-heading" data-i18n="credTitle">Por que a t-access</h2>
+            <p data-i18n="credDesc">
+              Mais de uma década de experiência transformando a acessibilidade digital no Brasil.
             </p>
           </div>
           <div class="grid-4">
             <article class="item">
-              <h3>Especialistas dedicadas</h3>
-              <p>
-                Equipe com PhD e mestrado em acessibilidade digital, com mais de
-                25 anos de experiência combinada em STEM.
+              <h3 data-i18n="cred1Title">Especialistas dedicadas</h3>
+              <p data-i18n="cred1Desc">
+                Equipe com PhD e mestrado em acessibilidade digital, com mais de 25 anos de experiência combinada em STEM.
               </p>
             </article>
             <article class="item">
-              <h3>Testes reais</h3>
-              <p>
-                Combinamos testes automatizados com revisão manual e testes com
-                tecnologias assistivas — leitores de tela, navegação por teclado
-                e mais.
+              <h3 data-i18n="cred2Title">Testes reais</h3>
+              <p data-i18n="cred2Desc">
+                Combinamos testes automatizados com revisão manual e testes com tecnologias assistivas — leitores de tela, navegação por teclado e mais.
               </p>
             </article>
             <article class="item">
-              <h3>Impacto social</h3>
-              <p>
-                Mais de 230 pessoas com deficiência capacitadas em nossos
-                programas de formação, com mentoria individual por 6 meses.
+              <h3 data-i18n="cred3Title">Impacto social</h3>
+              <p data-i18n="cred3Desc">
+                Mais de 230 pessoas com deficiência capacitadas em nossos programas de formação, com mentoria individual por 6 meses.
               </p>
             </article>
             <article class="item">
-              <h3>Reconhecimento internacional</h3>
-              <p>
-                Palestras em conferências internacionais, finalista do programa
-                Accelerate 2030 da ONU e presença no VivaTech Paris.
+              <h3 data-i18n="cred4Title">Reconhecimento internacional</h3>
+              <p data-i18n="cred4Desc">
+                Palestras em conferências internacionais, finalista do programa Accelerate 2030 da ONU e presença no VivaTech Paris.
               </p>
             </article>
           </div>
 
           <div class="section-head" style="margin-top: 3rem; margin-bottom: 1.25rem">
-            <h2 id="clientes-heading" style="font-size: 1.5rem">Quem confia na t-access</h2>
-            <p>
-              Empresas, governos e instituições de ensino que escolheram a
-              t-access para tornar seus produtos digitais acessíveis.
+            <h2 id="clientes-heading" style="font-size: 1.5rem" data-i18n="clientsTitle">Quem confia na t-access</h2>
+            <p data-i18n="clientsDesc">
+              Empresas, governos e instituições de ensino que escolheram a t-access para tornar seus produtos digitais acessíveis.
             </p>
           </div>
           <div class="clients" aria-labelledby="clientes-heading">
@@ -383,19 +390,18 @@
 
           <div class="grid-2" style="margin-top: 2rem">
             <article class="item">
-              <h3>Produção acadêmica</h3>
+              <h3 data-i18n="academicTitle">Produção acadêmica</h3>
               <div class="stats">
-                <div class="stat"><strong>1</strong><span>Livro publicado</span></div>
-                <div class="stat"><strong>14</strong><span>Artigos científicos</span></div>
-                <div class="stat"><strong>27</strong><span>Palestras</span></div>
+                <div class="stat"><strong>1</strong><span data-i18n="academicBook">Livro publicado</span></div>
+                <div class="stat"><strong>14</strong><span data-i18n="academicPapers">Artigos científicos</span></div>
+                <div class="stat"><strong>27</strong><span data-i18n="academicTalks">Palestras</span></div>
               </div>
-              <p>
-                Livro “Teste de Acessibilidade” (Virginia Chalegre) e publicações
-                em Novas Edições Acadêmicas, além de conferências internacionais.
+              <p data-i18n="academicNote">
+                Livro “Teste de Acessibilidade” (Virginia Chalegre) e publicações em Novas Edições Acadêmicas, além de conferências internacionais.
               </p>
             </article>
             <article class="item">
-              <h3>Prêmios e reconhecimentos</h3>
+              <h3 data-i18n="awardsTitle">Prêmios e reconhecimentos</h3>
               <div class="awards" style="margin-top: 0">
                 <div class="award"><div class="year">2016</div><p class="title">Prêmio Empreendedorismo Recife</p></div>
                 <div class="award"><div class="year">2017</div><p class="title">Finalista Accelerate 2030 (ONU)</p></div>
@@ -412,29 +418,25 @@
       <section id="quem-somos" class="band" aria-labelledby="quem-heading">
         <div class="wrap">
           <div class="section-head">
-            <p class="kicker">Quem somos</p>
-            <h2 id="quem-heading">Fundadoras e especialistas</h2>
-            <p>Desde 2011 liderando a transformação da acessibilidade digital no Brasil.</p>
+            <p class="kicker" data-i18n="aboutKicker">Quem somos</p>
+            <h2 id="quem-heading" data-i18n="aboutTitle">Fundadoras e especialistas</h2>
+            <p data-i18n="aboutDesc">Desde 2011 liderando a transformação da acessibilidade digital no Brasil.</p>
           </div>
           <div class="grid-2" style="max-width: 52rem; margin-inline: auto">
             <article class="founder">
               <div class="avatar" aria-hidden="true">VC</div>
               <h3>Virginia Chalegre</h3>
-              <p class="role">CEO e fundadora</p>
-              <p>
-                PhD em Acessibilidade Digital. Autora do livro “Teste de
-                Acessibilidade”. 25 anos de experiência em STEM. Finalista
-                Portuguese Women in Tech — Engineering 2023.
+              <p class="role" data-i18n="roleCeo">CEO e fundadora</p>
+              <p data-i18n="bioVc">
+                PhD em Acessibilidade Digital. Autora do livro “Teste de Acessibilidade”. 25 anos de experiência em STEM. Finalista Portuguese Women in Tech — Engineering 2023.
               </p>
             </article>
             <article class="founder">
               <div class="avatar" aria-hidden="true">TK</div>
               <h3>Tarciana Katter</h3>
-              <p class="role">CTO e fundadora</p>
-              <p>
-                Mestre em testes de segurança baseados em requisitos. 19 anos de
-                experiência em tecnologia. Especialista em testes de
-                acessibilidade e arquiteta de testes de sistema.
+              <p class="role" data-i18n="roleCto">CTO e fundadora</p>
+              <p data-i18n="bioTk">
+                Mestre em testes de segurança baseados em requisitos. 19 anos de experiência em tecnologia. Especialista em testes de acessibilidade e arquiteta de testes de sistema.
               </p>
             </article>
           </div>
@@ -444,14 +446,14 @@
       <section aria-labelledby="faq-heading">
         <div class="wrap">
           <div class="section-head">
-            <p class="kicker">FAQ</p>
-            <h2 id="faq-heading">Perguntas frequentes</h2>
-            <p>Tire suas principais dúvidas sobre acessibilidade digital e nossos serviços.</p>
+            <p class="kicker" data-i18n="faqKicker">FAQ</p>
+            <h2 id="faq-heading" data-i18n="faqTitle">Perguntas frequentes</h2>
+            <p data-i18n="faqDesc">Tire suas principais dúvidas sobre acessibilidade digital e nossos serviços.</p>
           </div>
           <div class="faq-list">
             <details class="faq-item">
-              <summary>O que é acessibilidade digital?</summary>
-              <p class="answer">
+              <summary data-i18n="faq1q">O que é acessibilidade digital?</summary>
+              <p class="answer" data-i18n="faq1a">
                 Acessibilidade digital significa projetar e desenvolver sites,
                 aplicativos e conteúdos digitais que possam ser utilizados por
                 todas as pessoas, incluindo aquelas com deficiência visual,
@@ -459,8 +461,8 @@
               </p>
             </details>
             <details class="faq-item">
-              <summary>A minha empresa é obrigada a ter um site acessível?</summary>
-              <p class="answer">
+              <summary data-i18n="faq2q">A minha empresa é obrigada a ter um site acessível?</summary>
+              <p class="answer" data-i18n="faq2a">
                 No Brasil, a Lei Brasileira de Inclusão (Lei 13.146/2015)
                 determina que sites de empresas com atuação no território
                 nacional devem ser acessíveis. Além disso, a acessibilidade é
@@ -469,8 +471,8 @@
               </p>
             </details>
             <details class="faq-item">
-              <summary>O que é WCAG 2.2?</summary>
-              <p class="answer">
+              <summary data-i18n="faq3q">O que é WCAG 2.2?</summary>
+              <p class="answer" data-i18n="faq3a">
                 WCAG 2.2 (Web Content Accessibility Guidelines) é a versão mais
                 recente das diretrizes internacionais de acessibilidade para
                 conteúdo web, publicadas pelo W3C. Define critérios de sucesso
@@ -478,8 +480,8 @@
               </p>
             </details>
             <details class="faq-item">
-              <summary>Como a ABNT NBR 17225 entra nos serviços da t-access?</summary>
-              <p class="answer">
+              <summary data-i18n="faq4q">Como a ABNT NBR 17225 entra nos serviços da t-access?</summary>
+              <p class="answer" data-i18n="faq4a">
                 A ABNT NBR 17225 é a norma brasileira de acessibilidade para
                 conteúdo web. Usamos seus requisitos, junto com as WCAG 2.2,
                 para orientar auditorias, priorizar correções e apoiar decisões
@@ -487,8 +489,8 @@
               </p>
             </details>
             <details class="faq-item">
-              <summary>Qual a diferença entre os selos A, AA e AAA?</summary>
-              <p class="answer">
+              <summary data-i18n="faq5q">Qual a diferença entre os selos A, AA e AAA?</summary>
+              <p class="answer" data-i18n="faq5a">
                 O nível A cobre as barreiras mais críticas, o AA é o padrão
                 recomendado para a maioria dos sites (exigido por lei em vários
                 países), e o AAA é o nível mais elevado de conformidade,
@@ -496,8 +498,8 @@
               </p>
             </details>
             <details class="faq-item">
-              <summary>Quanto tempo leva uma auditoria de acessibilidade?</summary>
-              <p class="answer">
+              <summary data-i18n="faq6q">Quanto tempo leva uma auditoria de acessibilidade?</summary>
+              <p class="answer" data-i18n="faq6a">
                 Depende do tamanho e complexidade do site ou aplicativo. Em
                 geral, uma auditoria completa leva de 2 a 6 semanas, incluindo
                 testes automatizados, revisão manual e testes com tecnologias
@@ -505,16 +507,16 @@
               </p>
             </details>
             <details class="faq-item">
-              <summary>Vocês corrigem os problemas encontrados?</summary>
-              <p class="answer">
+              <summary data-i18n="faq7q">Vocês corrigem os problemas encontrados?</summary>
+              <p class="answer" data-i18n="faq7a">
                 Sim. Além de identificar as barreiras, oferecemos consultoria
                 para correção e podemos acompanhar a equipe de desenvolvimento
                 na implementação das melhorias necessárias.
               </p>
             </details>
             <details class="faq-item">
-              <summary>O que é o Selo ACTIVA-S?</summary>
-              <p class="answer">
+              <summary data-i18n="faq8q">O que é o Selo ACTIVA-S?</summary>
+              <p class="answer" data-i18n="faq8a">
                 O Selo ACTIVA-S é a certificação de acessibilidade da t-access,
                 baseada no método ACTIVA. Ele atesta que o seu site ou app
                 passou por auditoria completa e atende aos critérios de
@@ -528,59 +530,62 @@
       <section id="contato" class="band" aria-labelledby="contato-heading">
         <div class="wrap">
           <div class="section-head">
-            <p class="kicker">Contato</p>
-            <h2 id="contato-heading">Fale conosco</h2>
-            <p>
-              Solicite um diagnóstico gratuito ou tire suas dúvidas. Respondemos
-              em até 24 horas úteis.
+            <p class="kicker" data-i18n="contactKicker">Contato</p>
+            <h2 id="contato-heading" data-i18n="contactTitle">Fale conosco</h2>
+            <p data-i18n="contactDesc">
+              Solicite um diagnóstico gratuito ou tire suas dúvidas. Respondemos em até 24 horas úteis.
             </p>
           </div>
 
           <form class="form" id="contato-form" novalidate>
             <div class="form-row">
               <div class="field">
-                <label for="name">Nome <span class="req">(obrigatório)</span></label>
+                <label for="name"><span data-i18n="labelName">Nome</span> <span class="req" data-i18n="required">(obrigatório)</span></label>
                 <input
                   id="name"
                   name="name"
                   type="text"
                   autocomplete="name"
                   required
+                  data-i18n-placeholder="phName"
                   placeholder="Seu nome"
                 />
               </div>
               <div class="field">
-                <label for="email">E-mail <span class="req">(obrigatório)</span></label>
+                <label for="email"><span data-i18n="labelEmail">E-mail</span> <span class="req" data-i18n="required">(obrigatório)</span></label>
                 <input
                   id="email"
                   name="email"
                   type="email"
                   autocomplete="email"
                   required
+                  data-i18n-placeholder="phEmail"
                   placeholder="seu@email.com"
                 />
               </div>
             </div>
             <div class="field">
-              <label for="company">Empresa</label>
+              <label for="company" data-i18n="labelCompany">Empresa</label>
               <input
                 id="company"
                 name="company"
                 type="text"
                 autocomplete="organization"
+                data-i18n-placeholder="phCompany"
                 placeholder="Nome da empresa"
               />
             </div>
             <div class="field">
-              <label for="message">Mensagem <span class="req">(obrigatório)</span></label>
+              <label for="message"><span data-i18n="labelMessage">Mensagem</span> <span class="req" data-i18n="required">(obrigatório)</span></label>
               <textarea
                 id="message"
                 name="message"
                 rows="5"
                 required
+                data-i18n-placeholder="phMessage"
                 placeholder="Como podemos ajudar?"
               ></textarea>
-              <span class="hint">Campos marcados como obrigatórios precisam ser preenchidos.</span>
+              <span class="hint" data-i18n="formHint">Campos marcados como obrigatórios precisam ser preenchidos.</span>
             </div>
             <p
               class="form-status"
@@ -589,7 +594,7 @@
               aria-live="polite"
               aria-atomic="true"
             ></p>
-            <button class="btn" type="submit">Enviar mensagem</button>
+            <button class="btn" type="submit" data-i18n="formSend">Enviar mensagem</button>
           </form>
         </div>
       </section>
@@ -600,27 +605,29 @@
         <div class="footer-grid">
           <div>
             <h2>t-access</h2>
-            <p>
-              Acessibilidade digital para empresas e instituições. Auditoria
-              WCAG 2.2, ABNT NBR 17225, método ACTIVA e selo de acessibilidade.
+            <p data-i18n="footerBlurb">
+              Acessibilidade digital para empresas e instituições. Auditoria WCAG 2.2, ABNT NBR 17225, método ACTIVA e selo de acessibilidade.
             </p>
           </div>
           <div>
-            <h2>Navegação</h2>
+            <h2 data-i18n="footerNav">Navegação</h2>
             <ul>
-              <li><a href="#solucoes">Soluções</a></li>
-              <li><a href="#credibilidade">Credibilidade</a></li>
-              <li><a href="#quem-somos">Quem somos</a></li>
+              <li><a href="#solucoes" data-i18n="navSolutions">Soluções</a></li>
+              <li><a href="#credibilidade" data-i18n="navCredibility">Credibilidade</a></li>
+              <li><a href="#quem-somos" data-i18n="navAbout">Quem somos</a></li>
               <li>
-                <a href="https://ranking.taccess.com.br/" rel="noopener noreferrer"
+                <a
+                  href="https://ranking.taccess.com.br/"
+                  rel="noopener noreferrer"
+                  data-i18n="navRanking"
                   >Ranking</a
                 >
               </li>
-              <li><a href="#contato">Contato</a></li>
+              <li><a href="#contato" data-i18n="navContact">Contato</a></li>
             </ul>
           </div>
           <div>
-            <h2>Contato</h2>
+            <h2 data-i18n="footerContact">Contato</h2>
             <ul>
               <li><a href="mailto:contato@taccess.com.br">contato@taccess.com.br</a></li>
               <li>
@@ -636,19 +643,18 @@
                 >
               </li>
               <li>
-                <a href="./ACTIVA-S-t-access.pdf">Selo ACTIVA-S (PDF)</a>
+                <a href="./ACTIVA-S-t-access.pdf" data-i18n="footerPdf">Selo ACTIVA-S (PDF)</a>
               </li>
             </ul>
           </div>
         </div>
-        <p class="footer-copy">
-          © 2011–2026 t-access. Recife, PE — Brasil. Todos os direitos
-          reservados.
+        <p class="footer-copy" data-i18n="footerCopy">
+          © 2011–2026 t-access. Recife, PE — Brasil. Todos os direitos reservados.
         </p>
       </div>
     </footer>
 
-    <aside id="vlibras-root" aria-label="Widget VLibras — tradução em Libras"></aside>
+    <aside id="vlibras-root" data-i18n-aria="vlibras" aria-label="Widget VLibras — tradução em Libras"></aside>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

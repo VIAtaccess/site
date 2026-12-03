@@ -623,22 +623,134 @@ h2 {
   font-size: 0.98rem;
 }
 
-.seal-box {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.5rem;
+.seal-panel {
+  margin-top: 2rem;
+  padding: 1.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg);
+  display: grid;
+  gap: 1.5rem;
 }
 
-.seal-box p {
-  margin: 0.35rem 0 0;
+.seal-intro h3 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 1.35rem;
+}
+
+.seal-intro p {
+  margin: 0.45rem 0 0;
   color: var(--muted);
-  max-width: 36rem;
+  max-width: 42rem;
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+}
+
+.level {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  border-radius: 12px;
+  border: 2px solid;
+  text-align: center;
+}
+
+.level-label {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.level-code {
+  margin: 0.2rem 0 0.55rem;
+  font-size: 2.4rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.level-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Níveis com cores da marca no tema claro — sem roxo/neon */
+.level-a {
+  background: #f3f5f6;
+  border-color: #8a959c;
+  color: #353f44;
+}
+
+.level-aa {
+  background: #fdebec;
+  border-color: #c62f36;
+  color: #8f1f25;
+}
+
+.level-aaa {
+  background: #353f44;
+  border-color: #232a2e;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .level-a {
+  background: #2a3238;
+  border-color: #8a959c;
+  color: #e9edef;
+}
+
+html[data-theme="dark"] .level-aa {
+  background: #3a1c1e;
+  border-color: #e8444b;
+  color: #ffb3b6;
+}
+
+html[data-theme="dark"] .level-aaa {
+  background: #11161a;
+  border-color: #e8444b;
+  color: #ffffff;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.lang-switch button {
+  min-width: 40px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--btn);
+  color: var(--btn-text);
+}
+
+.lang-switch button:hover {
+  background: var(--bg-soft);
+}
+
+.lang-switch button[aria-pressed="true"]:hover {
+  background: var(--btn-hover);
 }
 
 /* FAQ */
@@ -822,6 +934,7 @@ h2 {
   .steps,
   .awards,
   .clients,
+  .levels,
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -866,10 +979,19 @@ h2 {
   .steps,
   .awards,
   .clients,
+  .levels,
   .stats,
   .form-row,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .lang-switch {
+    order: 2;
+  }
+
+  .header-actions {
+    margin-left: auto;
   }
 
   .hero {
